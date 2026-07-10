@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/head :: head('Product Details')}"></head>
+
+<body class="bg-ink-50 min-h-screen">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="max-w-6xl mx-auto px-6 mt-8">
+
+    <a th:href="@{/buyer/products}" class="inline-flex items-center gap-1.5 text-sm text-ink-500 hover:text-brass-600 font-medium transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Back to Products
+    </a>
+
+    <div class="mt-4 bg-white rounded-2xl shadow-soft border border-ink-100 p-6 sm:p-10">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+            <div>
+                <img th:src="${product.imageUrl}" alt="Product Image"
+                     class="w-full h-[420px] object-cover rounded-xl border border-ink-100">
+            </div>
+
+            <div class="flex flex-col">
+
+                <h1 class="font-display text-3xl sm:text-4xl font-bold text-ink-900" th:text="${product.name}"></h1>
+
+                <p class="text-ink-400 mt-4 leading-relaxed" th:text="${product.description}"></p>
+
+                <p class="font-display text-3xl font-bold text-ink-900 mt-6">
+                    ₹ <span th:text="${product.price}"></span>
+                </p>
+
+                <p class="mt-2 text-sm text-ink-500">
+                    Stock available:
+                    <span th:text="${product.stock}" class="font-semibold text-ink-800"></span>
+                </p>
+
+                <form th:action="@{/cart/add}" method="post" class="mt-6 flex gap-3">
+
+                    <input type="hidden" name="productId" th:value="${product.id}"/>
+
+                    <input type="number" name="quantity" value="1" min="1"
+                           class="border border-ink-200 rounded-lg p-2.5 w-24 text-center focus:outline-none focus:ring-2 focus:ring-brass-400"/>
+
+                    <button type="submit"
+                            class="flex-1 bg-ink-900 hover:bg-brass-500 text-white px-6 py-2.5 rounded-lg font-semibold transition shadow-soft">
+                        Add to Cart
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="mt-8 bg-white rounded-2xl shadow-soft border border-ink-100 p-6 sm:p-10">
+
+        <h2 class="font-display text-2xl font-bold text-ink-900 mb-6">
+            Customer Reviews
+        </h2>
+
+        <div th:if="${#lists.isEmpty(reviews)}" class="text-ink-400 text-sm">
+            No reviews yet — be the first to share your experience.
+        </div>
+
+        <div th:each="review : ${reviews}" class="border-b border-ink-100 py-4 last:border-b-0">
+            <p class="font-semibold text-brass-600">
+                <span th:text="${review.rating}"></span>/5 ★
+            </p>
+            <p class="text-ink-600 mt-1" th:text="${review.comment}"></p>
+        </div>
+
+    </div>
+
+    <!-- Write a review -->
+    <div class="mt-8 mb-10 bg-white rounded-2xl shadow-soft border border-ink-100 p-6 sm:p-10"
+         sec:authorize="hasRole('BUYER')">
+
+        <h2 class="font-display text-2xl font-bold text-ink-900 mb-5">
+            Write a Review
+        </h2>
+
+        <form th:action="@{/reviews/add}" method="post" class="space-y-4">
+
+            <input type="hidden" name="productId" th:value="${product.id}"/>
+
+            <div>
+                <label class="block mb-1.5 font-semibold text-sm text-ink-700">Rating</label>
+                <select name="rating" class="border border-ink-200 rounded-lg p-2.5 w-48 focus:outline-none focus:ring-2 focus:ring-brass-400">
+                    <option value="5">⭐⭐⭐⭐⭐</option>
+                    <option value="4">⭐⭐⭐⭐</option>
+                    <option value="3">⭐⭐⭐</option>
+                    <option value="2">⭐⭐</option>
+                    <option value="1">⭐</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block mb-1.5 font-semibold text-sm text-ink-700">Comment</label>
+                <textarea name="comment" rows="4"
+                          class="border border-ink-200 rounded-lg p-2.5 w-full focus:outline-none focus:ring-2 focus:ring-brass-400"
+                          placeholder="Write your experience..."></textarea>
+            </div>
+
+            <button type="submit"
+                    class="bg-brass-500 hover:bg-brass-600 text-white px-6 py-2.5 rounded-lg font-semibold transition shadow-soft">
+                Submit Review
+            </button>
+
+        </form>
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

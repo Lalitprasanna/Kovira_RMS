@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<body>
+
+<nav th:fragment="navbar" class="sticky top-0 z-50 bg-ink-900 text-ink-100 shadow-lift border-b border-ink-700/60">
+
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center h-16">
+
+            <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-brass-400 text-ink-900 flex items-center justify-center font-display font-bold text-sm">K</span>
+                <span class="font-display text-lg font-bold tracking-wide text-white whitespace-nowrap">
+                    Kovira <span class="text-brass-300">Heritage</span>
+                </span>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-1 text-sm font-medium">
+
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/inventory}"
+                   class="px-3 py-2 rounded-md text-ink-200 hover:text-white hover:bg-white/5 transition">
+                    Dashboard
+                </a>
+
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/sales/dashboard}"
+                   class="px-3 py-2 rounded-md text-brass-300 hover:text-brass-200 hover:bg-white/5 transition font-semibold">
+                    Sales Insights
+                </a>
+
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/products}"
+                   class="px-3 py-2 rounded-md text-ink-200 hover:text-white hover:bg-white/5 transition">
+                    Products
+                </a>
+
+                <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/add-product}"
+                   class="px-3 py-2 rounded-md text-ink-200 hover:text-white hover:bg-white/5 transition">
+                    Add Product
+                </a>
+
+                <a sec:authorize="hasRole('CASHIER')" th:href="@{/inventory}"
+                   class="px-3 py-2 rounded-md text-ink-200 hover:text-white hover:bg-white/5 transition">
+                    Inventory
+                </a>
+
+                <a sec:authorize="hasAnyRole('ADMIN', 'CASHIER')" th:href="@{/orders/all-orders}"
+                   class="px-3 py-2 rounded-md text-ink-200 hover:text-white hover:bg-white/5 transition">
+                    Manage Orders
+                </a>
+
+                <a sec:authorize="hasRole('CASHIER')" th:href="@{/sales/new}"
+                   class="px-3 py-2 rounded-md text-ink-200 hover:text-white hover:bg-white/5 transition">
+                    Record Sale
+                </a>
+
+                <a sec:authorize="hasRole('BUYER')" th:href="@{/buyer/products}"
+                   class="px-3 py-2 rounded-md text-ink-200 hover:text-white hover:bg-white/5 transition">
+                    Products
+                </a>
+
+                <a sec:authorize="hasRole('BUYER')" th:href="@{/cart}"
+                   class="px-3 py-2 rounded-md text-ink-200 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m-10 0a2 2 0 104 0m6 0a2 2 0 104 0"/>
+                    </svg>
+                    Cart
+                </a>
+
+                <a sec:authorize="hasRole('BUYER')" th:href="@{/orders/my-orders}"
+                   class="px-3 py-2 rounded-md text-ink-200 hover:text-white hover:bg-white/5 transition">
+                    My Orders
+                </a>
+
+                <a sec:authorize="hasRole('BUYER')" th:href="@{/buyer/address}"
+                   class="px-3 py-2 rounded-md text-ink-200 hover:text-white hover:bg-white/5 transition">
+                    Addresses
+                </a>
+            </div>
+
+            <div class="flex items-center gap-4">
+
+                <div class="hidden md:flex items-center gap-2 pl-4 border-l border-ink-700/70">
+                    <span class="w-7 h-7 rounded-full bg-ink-700 text-brass-200 flex items-center justify-center text-xs font-bold uppercase"
+                          sec:authentication="name">U</span>
+                    <div class="leading-tight">
+                        <p class="text-sm font-semibold text-white" sec:authentication="name">User</p>
+                        <p class="text-[11px] text-ink-300" sec:authentication="principal.authorities"></p>
+                    </div>
+                </div>
+
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit"
+                            class="bg-white/5 hover:bg-red-500/90 border border-white/10 hover:border-red-500 text-ink-100 hover:text-white px-3.5 py-2 rounded-md text-sm font-medium transition">
+                        Logout
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</nav>
+
+</body>
+</html>

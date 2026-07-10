@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Checkout')}"></head>
+
+<body class="bg-ink-50 min-h-screen">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="max-w-4xl mx-auto px-6 py-10">
+
+    <p class="text-brass-600 text-xs font-semibold tracking-widest uppercase mb-1">Almost there</p>
+    <h1 class="font-display text-3xl font-bold text-ink-900 mb-8">Checkout</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-ink-100 shadow-soft p-6 sm:p-8">
+
+            <form th:action="@{/orders/place-order}" method="post" class="space-y-5">
+
+                <input type="hidden" name="cartId" th:value="${cart.id}">
+
+                <h2 class="font-display text-xl font-bold text-ink-900 border-b border-ink-100 pb-3">
+                    Delivery Address Details
+                </h2>
+
+                <div>
+                    <label class="block font-semibold text-ink-700 mb-1.5 text-sm">Full Name</label>
+                    <input type="text"
+                           name="fullName"
+                           class="w-full border border-ink-200 p-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brass-400 focus:border-brass-400 transition"
+                           placeholder="John Doe"
+                           required>
+                </div>
+
+                <div>
+                    <label class="block font-semibold text-ink-700 mb-1.5 text-sm">Street Address</label>
+                    <input type="text"
+                           name="street"
+                           class="w-full border border-ink-200 p-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brass-400 focus:border-brass-400 transition"
+                           placeholder="Flat No, Street Name, Locality"
+                           required>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-semibold text-ink-700 mb-1.5 text-sm">City</label>
+                        <input type="text"
+                               name="city"
+                               class="w-full border border-ink-200 p-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brass-400 focus:border-brass-400 transition"
+                               placeholder="Chennai"
+                               required>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-ink-700 mb-1.5 text-sm">Pincode</label>
+                        <input type="text"
+                               name="pincode"
+                               class="w-full border border-ink-200 p-2.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-brass-400 focus:border-brass-400 transition"
+                               placeholder="600001"
+                               required>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full md:w-auto bg-ink-900 hover:bg-brass-500 text-white font-bold px-8 py-3 rounded-xl shadow-soft transition duration-200">
+                        Place Order
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="bg-white rounded-2xl border border-ink-100 shadow-soft p-6 sm:p-8">
+            <h2 class="font-display text-lg font-bold text-ink-900 border-b border-ink-100 pb-3 mb-4">
+                Order Total
+            </h2>
+            <div class="flex justify-between items-center">
+                <span class="text-sm text-ink-500">Total Amount</span>
+                <p class="text-emerald-600 text-2xl font-bold">
+                    ₹<span th:text="${cart.totalAmount}">0.00</span>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

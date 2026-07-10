@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('My Orders')}"></head>
+<body class="bg-ink-50 min-h-screen">
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="max-w-5xl mx-auto px-6 py-10">
+
+        <div class="flex items-center justify-between mb-8 pb-5 border-b border-ink-200">
+            <div>
+                <p class="text-brass-600 text-xs font-semibold tracking-widest uppercase mb-1">Order History</p>
+                <h1 class="font-display text-3xl font-bold text-ink-900">Purchase History</h1>
+                <p class="text-sm text-ink-400 mt-1">Manage and track your recent orders.</p>
+            </div>
+            <span class="bg-brass-50 text-brass-700 text-xs font-semibold px-3 py-1.5 rounded-full border border-brass-200"
+                  th:text="${orders.size() + ' Orders placed'}">0 Orders
+            </span>
+        </div>
+
+        <div th:if="${#lists.isEmpty(orders)}" class="bg-white rounded-2xl border border-ink-100 p-12 text-center shadow-soft">
+            <div class="w-16 h-16 bg-ink-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-ink-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink-900">No orders yet</h3>
+            <p class="text-ink-400 mt-1 max-w-sm mx-auto">Looks like you haven't placed any purchases yet. Your active orders will appear here.</p>
+            <a href="/products" class="mt-5 inline-flex items-center px-4 py-2 text-sm font-semibold text-white bg-ink-900 rounded-lg hover:bg-brass-500 transition">
+                Browse Products
+            </a>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(orders)}" class="space-y-4">
+
+            <div th:each="order : ${orders}" class="bg-white rounded-xl border border-ink-100 shadow-soft hover:shadow-lift transition duration-200 overflow-hidden">
+                <div class="p-6 sm:flex sm:items-center sm:justify-between gap-6">
+
+                    <div class="flex-1 space-y-2 sm:space-y-0 sm:grid sm:grid-cols-3 sm:gap-4 items-center">
+
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-ink-400 block">Order Number</span>
+                            <span class="text-sm font-bold text-brass-700 bg-brass-50 px-2 py-0.5 rounded border border-brass-100"
+                                  th:text="${order.orderNumber != null ? order.orderNumber : 'ID: ' + order.id}">#ORD-8271
+                            </span>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-ink-400 block mb-1">Status</span>
+
+                            <span th:if="${order.status == 'PENDING'}" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                                <span class="w-1.5 h-1.5 mr-1.5 bg-amber-500 rounded-full animate-pulse"></span> Pending
+                            </span>
+
+                            <span th:if="${order.status == 'DELIVERED' or order.status == 'SUCCESS'}" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                <span class="w-1.5 h-1.5 mr-1.5 bg-emerald-500 rounded-full"></span> Completed
+                            </span>
+
+                            <span th:if="${order.status != 'PENDING' and order.status != 'DELIVERED' and order.status != 'SUCCESS'}"
+                                  class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-ink-100 text-ink-700 border border-ink-200"
+                                  th:text="${order.status}">Status
+                            </span>
+                        </div>
+
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-ink-400 block">Total Cost</span>
+                            <span class="text-base font-extrabold text-ink-900"
+                                  th:text="${'₹' + #numbers.formatDecimal(order.totalAmount, 1, 'COMMA', 2, 'POINT')}">₹0.00
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 sm:mt-0 flex items-center gap-3 border-t pt-4 sm:pt-0 sm:border-0 border-ink-100">
+                        <a th:href="@{/orders/view/{id}(id=${order.id})}"
+                           class="flex-1 text-center sm:flex-none inline-flex items-center justify-center px-4 py-2 border border-ink-200 text-sm font-medium rounded-lg text-ink-700 bg-white hover:bg-ink-50 hover:text-ink-900 transition shadow-sm">
+                            View Details
+                        </a>
+                        <a th:href="@{/orders/invoice/{id}(id=${order.id})}" target="_blank"
+                           class="flex-1 text-center sm:flex-none inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-ink-900 hover:bg-brass-500 transition shadow-sm">
+                            <svg class="w-4 h-4 mr-1.5 text-ink-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            Invoice
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

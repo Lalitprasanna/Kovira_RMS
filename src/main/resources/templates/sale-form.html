@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Process Sale')}"></head>
+<body class="bg-ink-50 min-h-screen">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="max-w-xl mx-auto px-6 py-14">
+
+<div class="bg-white p-8 rounded-2xl border border-ink-100 shadow-lift">
+
+    <div class="mb-6">
+        <p class="text-brass-600 text-xs font-semibold tracking-widest uppercase mb-1">Point of Sale</p>
+        <h2 class="font-display text-2xl font-bold text-ink-900">Process Sale</h2>
+        <p class="text-sm text-ink-400 mt-1">Log a transaction directly into inventory tracking.</p>
+    </div>
+
+    <div th:if="${errorMessage}" class="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded-r-lg text-red-700 flex items-start gap-3 shadow-sm">
+        <svg class="w-5 h-5 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+        </svg>
+        <div>
+            <span class="font-bold block">Transaction Blocked</span>
+            <span class="text-sm" th:text="${errorMessage}">Error details show up here.</span>
+        </div>
+    </div>
+
+    <form th:action="@{/sales/process}" th:object="${saleRequest}" method="post" class="space-y-5">
+
+        <div>
+            <label class="block text-sm font-semibold text-ink-700 mb-2">Select Product</label>
+            <select th:field="*{productId}" class="w-full bg-ink-50 border border-ink-200 rounded-lg p-2.5 text-ink-900 focus:outline-none focus:ring-2 focus:ring-brass-400 focus:border-brass-400 transition">
+                <option th:each="product : ${products}"
+                        th:value="${product.id}"
+                        th:text="${product.name + ' (Available: ' + product.stock + ')'}"> </option>
+            </select>
+        </div>
+
+        <div>
+            <label class="block text-sm font-semibold text-ink-700 mb-2">Quantity</label>
+            <input type="number" th:field="*{quantity}" min="1" class="w-full bg-ink-50 border border-ink-200 rounded-lg p-2.5 text-ink-900 focus:outline-none focus:ring-2 focus:ring-brass-400 focus:border-brass-400 transition" placeholder="e.g. 5">
+        </div>
+
+        <div class="pt-2 flex gap-3">
+            <button type="submit" class="w-full bg-ink-900 hover:bg-brass-500 text-white font-semibold px-5 py-2.5 rounded-lg transition shadow-soft">
+                Complete Sale
+            </button>
+            <a href="/inventory" class="w-full text-center border border-ink-200 hover:bg-ink-50 text-ink-700 font-medium px-5 py-2.5 rounded-lg transition">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

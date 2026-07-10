@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Server Error')}"></head>
+<body class="bg-ink-900 flex items-center justify-center h-screen p-4">
+
+<div class="bg-white p-10 sm:p-12 rounded-2xl shadow-lift text-center max-w-md w-full">
+
+    <span class="w-12 h-12 rounded-full bg-brass-100 text-brass-700 flex items-center justify-center font-display font-bold text-lg mx-auto mb-6">!</span>
+
+    <h1 class="font-display text-6xl font-bold text-brass-600">
+        500
+    </h1>
+
+    <h2 class="font-display text-xl font-bold mt-3 text-ink-800">
+        Internal Server Error
+    </h2>
+
+    <p class="text-ink-400 mt-3 text-sm"
+       th:text="${errorMessage}">
+        Something went wrong on our end.
+    </p>
+
+    <a href="/" class="mt-6 inline-block bg-ink-900 hover:bg-brass-500 text-white px-6 py-2.5 rounded-lg font-semibold transition shadow-soft">
+        Go Home
+    </a>
+
+</div>
+
+</body>
+</html>

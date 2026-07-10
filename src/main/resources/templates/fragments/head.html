@@ -1,0 +1,60 @@
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${title} + ' · Kovira Heritage'">Kovira Heritage RMS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: {
+                            50:  '#f6f5f3',
+                            100: '#e8e5e0',
+                            200: '#cfc8bd',
+                            300: '#a89d8c',
+                            400: '#7d7160',
+                            500: '#5a5044',
+                            600: '#453d34',
+                            700: '#332c26',
+                            800: '#221d19',
+                            900: '#16120f',
+                            950: '#0c0a08'
+                        },
+                        brass: {
+                            50:  '#fbf6ec',
+                            100: '#f3e6c8',
+                            200: '#e7cd93',
+                            300: '#d9b263',
+                            400: '#cc9a44',
+                            500: '#b8842f',
+                            600: '#996826',
+                            700: '#7a4f22',
+                            800: '#623f20',
+                            900: '#52351e'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+                    },
+                    boxShadow: {
+                        soft: '0 1px 2px rgba(22,18,15,0.04), 0 8px 24px -8px rgba(22,18,15,0.12)',
+                        lift: '0 2px 4px rgba(22,18,15,0.06), 0 20px 40px -16px rgba(22,18,15,0.25)'
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body { font-family: 'Inter', ui-sans-serif, sans-serif; background-color: #f6f5f3; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        ::selection { background-color: #e7cd93; color: #221d19; }
+    </style>
+</head>

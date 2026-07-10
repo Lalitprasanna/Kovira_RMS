@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+
+<html
+xmlns:th="http://www.thymeleaf.org"
+xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/head :: head('Inventory Dashboard')}">
+</head>
+
+<body class="bg-ink-50 min-h-screen">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="max-w-6xl mx-auto px-6 py-10">
+
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+
+        <div>
+            <p class="text-brass-600 text-xs font-semibold tracking-widest uppercase mb-1">Operations</p>
+            <h2 class="font-display text-3xl font-bold text-ink-900">
+                Inventory Dashboard
+            </h2>
+        </div>
+
+        <a
+                sec:authorize="hasRole('ADMIN')"
+                th:href="@{/admin/add-product}"
+
+                class="bg-ink-900 hover:bg-brass-500
+                text-white px-4 py-2.5 rounded-lg font-semibold text-sm transition shadow-soft">
+
+            + Add Product
+
+        </a>
+
+    </div>
+
+    <div class="bg-white rounded-2xl border border-ink-100 shadow-soft overflow-hidden">
+
+        <table class="w-full text-left">
+
+            <thead class="bg-ink-50 border-b border-ink-100">
+
+            <tr>
+
+                <th class="p-4 text-xs font-semibold uppercase tracking-wider text-ink-500">SKU</th>
+                <th class="p-4 text-xs font-semibold uppercase tracking-wider text-ink-500">Name</th>
+                <th class="p-4 text-xs font-semibold uppercase tracking-wider text-ink-500">Price</th>
+                <th class="p-4 text-xs font-semibold uppercase tracking-wider text-ink-500">Stock</th>
+                <th class="p-4 text-xs font-semibold uppercase tracking-wider text-ink-500">Actions</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody class="divide-y divide-ink-100">
+
+            <tr th:each="product : ${products}"
+                class="hover:bg-ink-50/60 transition">
+
+                <td class="p-4 text-sm text-ink-500 font-mono"
+                    th:text="${product.sku}">
+                </td>
+
+                <td class="p-4 font-semibold text-ink-900"
+                    th:text="${product.name}">
+                </td>
+
+                <td class="p-4 text-ink-700"
+                    th:text="'₹'+${product.price}">
+                </td>
+
+                <td class="p-4">
+
+                    <span
+                            th:classappend="${product.stock < 5}
+                            ? 'bg-red-100 text-red-700'
+                            : 'bg-emerald-100 text-emerald-700'"
+
+                            class="px-3 py-1 rounded-full text-sm font-semibold">
+
+                        <span th:text="${product.stock}">
+                        </span>
+
+                    </span>
+
+                </td>
+
+                <td class="p-4">
+                    <div class="flex gap-2">
+
+                        <a
+                           sec:authorize="hasRole('ADMIN')"
+                           th:href="@{/admin/edit-product/{id}(id=${product.id})}"
+                           class="bg-brass-500 hover:bg-brass-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition">
+
+                            Edit
+
+                        </a>
+
+                        <a
+                           sec:authorize="hasRole('ADMIN')"
+                           th:href="@{/admin/delete-product/{id}(id=${product.id})}"
+
+                           onclick="return confirm('Delete this product?')"
+
+                           class="bg-red-500 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg text-sm font-medium transition">
+
+                            Delete
+
+                        </a>
+
+                    </div>
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>

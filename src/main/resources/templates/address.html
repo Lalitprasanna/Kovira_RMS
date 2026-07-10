@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('My Addresses')}"></head>
+<body class="bg-ink-50 min-h-screen">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="max-w-3xl mx-auto px-6 py-16 text-center">
+    <div class="bg-white rounded-2xl border border-ink-100 shadow-soft p-12">
+        <span class="text-4xl block mb-4">📍</span>
+        <h1 class="font-display text-2xl font-bold text-ink-900">My Addresses</h1>
+        <p class="text-ink-400 mt-2 max-w-sm mx-auto">
+            Saved delivery addresses will appear here.
+        </p>
+    </div>
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

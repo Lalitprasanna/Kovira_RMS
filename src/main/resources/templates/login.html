@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Login')}"></head>
+
+<body class="bg-ink-900 min-h-screen flex items-center justify-center p-4">
+
+<div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 rounded-2xl overflow-hidden shadow-lift border border-ink-700/50">
+
+    <!-- Brand panel -->
+    <div class="hidden md:flex flex-col justify-between bg-gradient-to-br from-ink-800 via-ink-900 to-ink-950 p-10 relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-brass-500/10"></div>
+        <div class="absolute bottom-0 left-0 w-40 h-40 rounded-full bg-brass-500/10 -translate-x-1/2 translate-y-1/2"></div>
+
+        <div class="relative">
+            <span class="w-11 h-11 rounded-full bg-brass-400 text-ink-900 flex items-center justify-center font-display font-bold text-lg">K</span>
+            <h1 class="font-display text-3xl font-bold text-white mt-6 leading-tight">
+                Kovira<br/>Heritage
+            </h1>
+            <p class="text-ink-300 text-sm mt-3 max-w-[220px]">
+                Retail management, crafted with care for every product, sale and story.
+            </p>
+        </div>
+
+        <p class="relative text-xs text-ink-400">
+            Trusted inventory &amp; order operations for modern heritage retailers.
+        </p>
+    </div>
+
+    <!-- Form panel -->
+    <div class="bg-white p-8 sm:p-10">
+
+        <h2 class="font-display text-2xl font-bold text-ink-900">
+            Welcome back
+        </h2>
+        <p class="text-sm text-ink-400 mt-1 mb-7">
+            Sign in to continue to your workspace.
+        </p>
+
+        <div th:if="${param.error}"
+             class="bg-red-50 border border-red-200 text-red-700 text-sm p-3 rounded-lg mb-5">
+            Invalid username or password
+        </div>
+
+        <div th:if="${param.logout}"
+             class="bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm p-3 rounded-lg mb-5">
+            Logout successful
+        </div>
+
+        <form th:action="@{/login}" method="post" class="space-y-5">
+
+            <div>
+                <label class="block text-sm font-semibold text-ink-700 mb-1.5">Username</label>
+                <input type="text" name="username"
+                       class="w-full border border-ink-200 rounded-lg p-2.5 text-ink-900 placeholder:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brass-400 focus:border-brass-400 transition"
+                       placeholder="your.username">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-ink-700 mb-1.5">Password</label>
+                <input type="password" name="password"
+                       class="w-full border border-ink-200 rounded-lg p-2.5 text-ink-900 placeholder:text-ink-300 focus:outline-none focus:ring-2 focus:ring-brass-400 focus:border-brass-400 transition"
+                       placeholder="••••••••">
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-ink-900 hover:bg-ink-800 text-white font-semibold p-2.5 rounded-lg transition shadow-soft">
+                Sign In
+            </button>
+
+        </form>
+
+        <p class="mt-6 text-center text-sm text-ink-500">
+            New customer?
+            <a th:href="@{/register}" class="text-brass-600 font-semibold hover:text-brass-700">
+                Register here
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

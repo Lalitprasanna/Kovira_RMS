@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Manage Orders')}"></head>
+<body class="bg-ink-50 min-h-screen">
+
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="max-w-6xl mx-auto px-6 py-10">
+
+        <p class="text-brass-600 text-xs font-semibold tracking-widest uppercase mb-1">Operations</p>
+        <h1 class="font-display text-3xl font-bold text-ink-900 mb-6">Order Management</h1>
+
+        <div class="bg-white rounded-2xl border border-ink-100 shadow-soft overflow-hidden">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="border-b border-ink-100 text-ink-500 text-xs uppercase font-semibold bg-ink-50">
+                        <th class="p-4">Order Number</th>
+                        <th class="p-4">Total Amount</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4 text-center">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-ink-100 text-ink-700">
+                    <tr th:each="order : ${orders}" class="hover:bg-ink-50/60 transition">
+                        <td class="p-4 font-medium text-ink-900" th:text="${order.orderNumber}"></td>
+                        <td class="p-4 font-semibold">₹<span th:text="${order.totalAmount}"></span></td>
+                        <td class="p-4">
+                            <span th:text="${order.status}"
+                                  th:class="${order.status == 'PENDING' ? 'bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded-full font-bold' :
+                                             (order.status == 'CONFIRMED' ? 'bg-emerald-100 text-emerald-800 text-xs px-2.5 py-1 rounded-full font-bold' :
+                                             'bg-red-100 text-red-800 text-xs px-2.5 py-1 rounded-full font-bold')}"></span>
+                        </td>
+                        <td class="p-4 text-center">
+                            <a th:href="@{/orders/view/{id}(id=${order.id})}"
+                               class="bg-ink-900 hover:bg-brass-500 text-white text-xs px-4 py-2 rounded-lg transition font-semibold">
+                                Review Order
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

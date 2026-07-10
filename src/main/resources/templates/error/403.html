@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Access Denied')}"></head>
+<body class="bg-ink-900 flex items-center justify-center h-screen p-4">
+
+<div class="bg-white p-10 sm:p-12 rounded-2xl shadow-lift text-center max-w-md w-full">
+
+    <span class="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-display font-bold text-lg mx-auto mb-6">!</span>
+
+    <h1 class="font-display text-6xl font-bold text-red-600">
+        403
+    </h1>
+
+    <h2 class="font-display text-xl font-bold mt-3 text-ink-800">
+        Access Denied
+    </h2>
+
+    <p class="text-ink-400 mt-3 text-sm">
+        You do not have permission to access this page.
+    </p>
+
+    <a href="/inventory"
+       class="mt-6 inline-block bg-ink-900 hover:bg-brass-500
+       text-white px-6 py-2.5 rounded-lg font-semibold transition shadow-soft">
+        Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

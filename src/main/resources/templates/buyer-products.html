@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/head :: head('Products')}"></head>
+
+<body class="bg-ink-50 min-h-screen">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- Hero / Search -->
+<div class="bg-ink-900 relative overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-brass-500/10"></div>
+    <div class="max-w-7xl mx-auto px-6 py-12 relative">
+        <p class="text-brass-300 text-xs font-semibold tracking-widest uppercase mb-2">The Collection</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            Shop the Kovira Heritage Store
+        </h1>
+        <p class="text-ink-300 mt-2 max-w-xl">
+            Browse our curated catalog of heritage products, hand-picked for quality and character.
+        </p>
+
+        <form method="get" th:action="@{/buyer/products}" class="flex gap-2 mt-6 max-w-xl">
+            <input type="text" name="keyword" placeholder="Search products..."
+                   class="w-full rounded-lg p-3 text-ink-900 placeholder:text-ink-400 border-none focus:outline-none focus:ring-2 focus:ring-brass-400 shadow-soft">
+            <button type="submit"
+                    class="bg-brass-500 hover:bg-brass-600 text-white px-6 rounded-lg font-semibold transition shadow-soft">
+                Search
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Product Grid -->
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <div th:if="${#lists.isEmpty(products)}" class="bg-white rounded-2xl border border-ink-100 p-12 text-center shadow-soft">
+        <span class="text-4xl block mb-3">🔍</span>
+        <h3 class="font-display text-lg font-bold text-ink-900">No products found</h3>
+        <p class="text-ink-400 mt-1">Try a different search term.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div th:each="product : ${products}"
+             class="group bg-white rounded-2xl border border-ink-100 shadow-soft hover:shadow-lift transition duration-300 overflow-hidden flex flex-col">
+
+            <div class="relative overflow-hidden">
+                <img th:src="${product.imageUrl != null && !product.imageUrl.isEmpty() ? product.imageUrl : 'https://via.placeholder.com/400x400?text=No+Image'}"
+                     alt="Product Image"
+                     class="w-full h-56 object-cover group-hover:scale-105 transition duration-500">
+
+                <span th:if="${product.stock <= 5}"
+                      class="absolute top-3 left-3 bg-red-500/90 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
+                    Low stock
+                </span>
+            </div>
+
+            <div class="p-5 flex flex-col flex-1">
+
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-brass-600"
+                      th:text="${product.category.name}">
+                </span>
+
+                <h2 class="font-display text-lg font-bold text-ink-900 mt-1" th:text="${product.name}"></h2>
+
+                <p class="text-ink-400 text-sm mt-1.5 line-clamp-2 flex-1" th:text="${product.description}"></p>
+
+                <div class="flex items-center justify-between mt-4">
+                    <span class="font-display text-2xl font-bold text-ink-900">
+                        ₹<span th:text="${product.price}"></span>
+                    </span>
+
+                    <span th:if="${product.stock > 5}"
+                          class="text-emerald-700 bg-emerald-50 text-xs font-semibold px-2.5 py-1 rounded-full">
+                        In stock: <span th:text="${product.stock}"></span>
+                    </span>
+                    <span th:if="${product.stock <= 5}"
+                          class="text-red-700 bg-red-50 text-xs font-semibold px-2.5 py-1 rounded-full">
+                        Only <span th:text="${product.stock}"></span> left
+                    </span>
+                </div>
+
+                <a th:href="@{/buyer/product/{id}(id=${product.id})}"
+                   class="mt-4 block text-center bg-ink-900 hover:bg-brass-500 text-white py-2.5 rounded-lg font-semibold text-sm transition">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

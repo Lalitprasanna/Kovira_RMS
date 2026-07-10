@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="~{fragments/head :: head('Order Details')}"></head>
+
+<body class="bg-ink-50 min-h-screen">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="max-w-5xl mx-auto px-6 py-10">
+
+    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-soft border border-ink-100">
+
+        <div class="flex flex-wrap justify-between items-center gap-3 border-b border-ink-100 pb-4 mb-6">
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink-900">
+                Order #<span th:text="${order.orderNumber}"></span>
+            </h1>
+
+            <div>
+                <span th:if="${order.status == 'PENDING'}" class="bg-amber-100 text-amber-800 px-4 py-1.5 rounded-full text-sm font-semibold">PENDING</span>
+                <span th:if="${order.status == 'CONFIRMED'}" class="bg-emerald-100 text-emerald-800 px-4 py-1.5 rounded-full text-sm font-semibold">CONFIRMED</span>
+                <span th:if="${order.status == 'FAILED'}" class="bg-red-100 text-red-800 px-4 py-1.5 rounded-full text-sm font-semibold">FAILED</span>
+            </div>
+        </div>
+
+        <div sec:authorize="hasAnyRole('ADMIN', 'CASHIER')" th:if="${order.status == 'PENDING'}"
+             class="mb-6 p-4 bg-ink-50 border border-ink-200 rounded-xl flex flex-col sm:flex-row justify-between sm:items-center gap-4">
+            <div>
+                <p class="text-sm font-bold text-ink-800">Fulfillment Verification Panel</p>
+                <p class="text-xs text-ink-500">Approve this order or mark it as failed to restore inventory stock.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <form th:action="@{/orders/fail/{id}(id=${order.id})}" method="post">
+                    <button type="submit" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-sm">
+                        ❌ Fail &amp; Reset Stock
+                    </button>
+                </form>
+
+                <form th:action="@{/orders/approve/{id}(id=${order.id})}" method="post">
+                    <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-md">
+                        ✅ Confirm Payment
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="border-b border-ink-200 text-ink-400 text-sm uppercase font-semibold">
+                    <th class="py-3">Product</th>
+                    <th class="py-3 text-center">Qty</th>
+                    <th class="py-3 text-right">Price</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-ink-100 text-ink-700">
+                <tr th:each="item : ${order.items}">
+                    <td class="py-4 font-medium text-ink-900" th:text="${item.product.name}"></td>
+                    <td class="py-4 text-center" th:text="${item.quantity}"></td>
+                    <td class="py-4 text-right font-semibold">₹<span th:text="${item.price}"></span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="flex flex-col sm:flex-row justify-between items-center mt-8 border-t border-ink-100 pt-6 gap-4">
+            <div>
+                <a th:href="@{/orders/invoice/{id}(id=${order.id})}" target="_blank"
+                   class="inline-flex items-center bg-ink-900 hover:bg-brass-500 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition shadow-sm">
+                    📄 Download Invoice PDF
+                </a>
+            </div>
+            <div class="text-right">
+                <h2 class="font-display text-2xl font-bold text-ink-900">
+                    Total amount: ₹<span th:text="${order.totalAmount}"></span>
+                </h2>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
